@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Developer Nagmani-Yadav | Professional Web Developer</title>
+
+<meta name="description" content="Official portfolio of Developer Nagmani-Yadav. Professional web developer skilled in HTML, CSS, JS, Python, Adobe tools.">
+<meta name="keywords" content="Developer Nagmani-Yadav, Nagmani Yadav, Web Developer Bihar, Portfolio">
+<meta name="author" content="Nagmani-Yadav">
+
+<!-- 🔥 GOOGLE VERIFICATION (yaha apna code daalo) -->
+<meta name="google-site-verification" content="YOUR_GOOGLE_CODE_HERE">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(270deg, #000, #020024, #090979, #00d4ff);
+    background-size: 800% 800%;
+    animation: bgMove 15s ease infinite;
+    display: flex;
+}
+
+/* Background animation */
+@keyframes bgMove {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Sidebar */
+.sidebar {
+    width: 200px;
+    background: rgba(0,0,0,0.8);
+    padding: 20px;
+}
+.sidebar button {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    background: black;
+    color: cyan;
+    border: 1px solid cyan;
+    cursor: pointer;
+}
+
+/* Main */
+.overlay {
+    flex: 1;
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card */
+.laptop {
+    width: 95%;
+    max-width: 900px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 0 60px cyan;
+}
+.screen {
+    text-align: center;
+    color: white;
+}
+
+/* Glow text */
+@keyframes glowColor {
+    0% {color: cyan;}
+    25% {color: yellow;}
+    50% {color: pink;}
+    75% {color: lime;}
+    100% {color: cyan;}
+}
+.glow {
+    animation: glowColor 4s infinite;
+    text-shadow: 0 0 10px currentColor;
+}
+
+/* Profile */
+.profile img {
+    width: 130px;
+    border-radius: 50%;
+    border: 3px solid cyan;
+}
+
+/* Orbit animation */
+.orbit {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: auto;
+    animation: rotate 10s linear infinite;
+}
+.orbit img {
+    width: 40px;
+    position: absolute;
+}
+.orbit img:nth-child(1){top:0; left:50%;}
+.orbit img:nth-child(2){bottom:0; left:0;}
+.orbit img:nth-child(3){bottom:0; right:0;}
+
+@keyframes rotate {
+    from {transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}
+
+/* Typing */
+#typing {
+    margin-top: 20px;
+    min-height: 100px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    background: black;
+    border: 1px solid cyan;
+    color: white;
+    text-decoration: none;
+}
+.btn:hover {
+    background: cyan;
+    color: black;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+    <button onclick="showPage('about')">About</button>
+    <button onclick="showPage('skills')">Skills</button>
+    <button onclick="showPage('contact')">Contact</button>
+</div>
+
+<div class="overlay">
+<div class="laptop">
+<div class="screen">
+
+<div class="profile">
+    <!-- 👉 apni photo yaha rakho -->
+    <img src="nagmani.jpg" alt="Nagmani">
+    
+    <div class="orbit">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png">
+    </div>
+
+    <h1 class="glow">Developer Nagmani-Yadav</h1>
+</div>
+
+<div id="typing" class="glow"></div>
+
+</div>
+</div>
+</div>
+
+<script>
+function typeText(text) {
+    let i = 0;
+    let box = document.getElementById("typing");
+    box.innerHTML = "";
+    function typing() {
+        if (i < text.length) {
+            box.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, 30);
+        }
+    }
+    typing();
+}
+
+function showPage(page) {
+
+    if(page=="about"){
+        typeText("Hello I am Nagmani-Yadav 👋\\nProfessional Web Developer from Bihar.\\nExpert in full coding and design.");
+    }
+
+    if(page=="skills"){
+        typeText("Skills:\\nJavaScript, Python, HTML, CSS\\nMS Office, Tally\\nCorelDRAW, Illustrator\\nPremiere Pro, Photoshop\\nProfessional Web Developer");
+    }
+
+    if(page=="contact"){
+        document.getElementById("typing").innerHTML = `
+        <br>
+        <a class="btn" href="tel:9204909834">📞 Call</a>
+        <a class="btn" href="https://wa.me/919204909834">💬 WhatsApp</a>
+        <a class="btn" href="mailto:xhotnagmaniyadav@gmail.com">📧 Gmail</a>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
